@@ -3,23 +3,23 @@
     "step": {
       "user": {
         "title": "Vaillant HeatPump Optimizer",
-        "description": "Selecteer de MyVaillant-entiteiten die de integratie moet uitlezen. Er worden geen instellingen van de warmtepomp gewijzigd.",
+        "description": "Select the MyVaillant entities to monitor. The integration does not change heat-pump settings.",
         "data": {
-          "flow_temperature": "Actuele aanvoertemperatuur",
-          "flow_setpoint": "Aanvoertemperatuur setpoint",
-          "min_flow_setpoint": "Minimum aanvoertemperatuur setpoint",
-          "outdoor_temperature": "Buitentemperatuur",
-          "room_temperature": "Kamertemperatuur",
-          "power": "Elektrisch vermogen",
-          "energy_manager_state": "Energiemanagerstatus",
-          "circuit_state": "Circuitstatus",
-          "dhw_temperature": "Boilertemperatuur",
-          "dhw_setpoint": "Tapwater setpoint"
+          "flow_temperature": "Current flow temperature",
+          "flow_setpoint": "Flow temperature setpoint",
+          "min_flow_setpoint": "Minimum flow temperature setpoint",
+          "outdoor_temperature": "Outdoor temperature",
+          "room_temperature": "Room temperature",
+          "power": "Electrical power",
+          "energy_manager_state": "Energy manager state",
+          "circuit_state": "Circuit state",
+          "dhw_temperature": "Domestic hot water tank temperature",
+          "dhw_setpoint": "Domestic hot water setpoint"
         }
       }
     },
     "abort": {
-      "single_instance_allowed": "Er kan maar één configuratie worden aangemaakt."
+      "single_instance_allowed": "Only one configuration entry is allowed."
     }
   }
 }
