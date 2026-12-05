@@ -20,46 +20,41 @@ from .const import (
 
 async def async_setup_entry(hass, entry, async_add_entities):
     coordinator = hass.data[DOMAIN][entry.entry_id]
-
-    entities = []
-
-    for key, label in ENTITY_LABELS.items():
-        entities.append(
-            VaillantSourceSensor(
-                coordinator,
-                entry,
-                key,
-                label,
-            )
-        )
-
+    entities = [
+        VaillantSourceSensor(coordinator, entry, key, label)
+        for key, label in ENTITY_LABELS.items()
+    ]
     entities.extend([
         VaillantCalculatedSensor(
-            coordinator,
-            "flow_temperature_minus_setpoint",
-            "Verschil aanvoertemperatuur",
-            "°C",
+            coordinator, "flow_temperature_minus_setpoint",
+            "Verschil aanvoertemperatuur", "°C"
         ),
         VaillantCalculatedSensor(
-            coordinator,
-            "flow_temperature_trend_per_minute",
-            "Aanvoertemperatuurtrend",
-            "°C/min",
+            coordinator, "flow_temperature_trend_per_minute",
+            "Aanvoertemperatuurtrend", "°C/min"
+        ),
+        VaillantCalculatedSensor(
+            coordinator, "simulated_min_flow_target",
+            "Simulatie doel minimum aanvoertemperatuur", "°C"
+        ),
+        VaillantCalculatedSensor(
+            coordinator, "simulation_status",
+            "Optimizer simulatiestatus", None
+        ),
+        VaillantCalculatedSensor(
+            coordinator, "simulation_reason",
+            "Optimizer toelichting", None
         ),
     ])
-
     async_add_entities(entities)
 
 
 class VaillantSourceSensor(CoordinatorEntity, SensorEntity):
-
     def __init__(self, coordinator, entry, key, label):
         super().__init__(coordinator)
-
         self.key = key
         self._attr_name = label
         self._attr_unique_id = f"{entry.entry_id}_{key}"
-
         if key in (
             CONF_FLOW_TEMPERATURE,
             CONF_FLOW_SETPOINT,
@@ -69,9 +64,7 @@ class VaillantSourceSensor(CoordinatorEntity, SensorEntity):
             CONF_DHW_TEMPERATURE,
             CONF_DHW_SETPOINT,
         ):
-            self._attr_native_unit_of_measurement = (
-                UnitOfTemperature.CELSIUS
-            )
+            self._attr_native_unit_of_measurement = UnitOfTemperature.CELSIUS
 
     @property
     def native_value(self):
@@ -86,16 +79,13 @@ class VaillantSourceSensor(CoordinatorEntity, SensorEntity):
 
 
 class VaillantCalculatedSensor(CoordinatorEntity, SensorEntity):
-
     def __init__(self, coordinator, key, name, unit):
         super().__init__(coordinator)
-
         self.key = key
         self._attr_name = name
-        self._attr_unique_id = (
-            f"{coordinator.entry.entry_id}_{key}"
-        )
-        self._attr_native_unit_of_measurement = unit
+        self._attr_unique_id = f"{coordinator.entry.entry_id}_{key}"
+        if unit:
+            self._attr_native_unit_of_measurement = unit
 
     @property
     def native_value(self):
@@ -104,6 +94,6 @@ class VaillantCalculatedSensor(CoordinatorEntity, SensorEntity):
     @property
     def extra_state_attributes(self):
         return {
-            "mode": "read_only",
-            "description": "Diagnostische waarde; geen regeling.",
+            "mode": "DRY_RUN",
+            "description": "Simulatie; schrijft geen instellingen naar Vaillant.",
         }
